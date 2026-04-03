@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="center-container">
+        <div class="auth-card card">
+            <h1 class="title">Create an Account</h1>
+            <p class="subtitle">Get started with your free to-do list.</p>
+            
+            <form id="registerForm" action="{{ url_for('register') }}" method="POST">
+                <input type="text" name="username" placeholder="Username" required autocomplete="username">
+                <input type="email" name="email" placeholder="Email" required autocomplete="email">
+                <input type="password" id="password" name="password" placeholder="Password" required autocomplete="new-password">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required autocomplete="new-password">
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+            
+            <a href="{{ url_for('login') }}" class="auth-link">Already have an account? Sign in</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
